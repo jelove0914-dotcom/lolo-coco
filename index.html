@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LOLO & COCO · 명품 여성 슈즈 쇼룸</title>
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --surface: #141416;
+    --surface-2: #1C1C1F;
+    --ink: #F5F2EB;
+    --muted: #98938A;
+    --line: rgba(245, 242, 235, 0.12);
+    --gold: #D8B979;
+    --gold-ink: #11100D;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .topbar {
+    background: #121214;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .topbar span { color: var(--gold); margin-left: 6px; }
+  header.nav {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 18px 14px;
+    text-align: center;
+  }
+  .wordmark {
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    font-size: 20px;
+    letter-spacing: 0.36em;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .catmenu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .catmenu button {
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 4px 2px 6px;
+    cursor: pointer;
+  }
+  .catmenu button.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 16px calc(48px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    text-align: center;
+    padding: 14px 8px 26px;
+  }
+  .hero-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.34em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 400;
+    line-height: 1.18;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .search-box {
+    max-width: 680px;
+    margin: 0 auto 22px;
+    display: flex;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    padding: 12px 14px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search-box button {
+    background: var(--gold);
+    color: var(--gold-ink);
+    border: none;
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+  }
+  .sec-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .brands {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+  }
+  .brands::-webkit-scrollbar { display: none; }
+  .b-pill {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 6px 13px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  .b-pill.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(216, 185, 121, 0.1);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+  }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .pic-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .pic-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s ease;
+  }
+  .card:hover .pic-wrap img { transform: scale(1.03); }
+  .badge-new {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--gold);
+    color: var(--gold-ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 7px;
+  }
+  .heart-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(11,11,12,0.58);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .heart-btn.on { color: var(--gold); border-color: var(--gold); }
+  .card-info {
+    padding: 12px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .c-brand {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .c-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .c-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.72);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  @media (min-width: 640px) {
+    .modal-bg { align-items: center; padding: 20px; }
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    color: var(--ink);
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid var(--line);
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-pic {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+  }
+  .sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 16px;
+  }
+  .s-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    padding: 6px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .s-btn.sel {
+    background: var(--gold);
+    color: var(--gold-ink);
+    border-color: var(--gold);
+    font-weight: 600;
+  }
+  .cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--gold-ink);
+    padding: 13px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">사이트에 없는 슈즈도 사진만 주시면 찾아드립니다 <span>1:1 실물 검수</span></div>
+  <header class="nav">
+    <div class="wordmark">LOLO &amp; COCO</div>
+    <nav class="catmenu" id="catmenu">
+      <button class="active" data-cat="all">전체</button>
+      <button data-cat="loafers">로퍼</button>
+      <button data-cat="pumps">펌프스 · 메리제인</button>
+      <button data-cat="boots">부츠</button>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-kicker">Selected Shoes Showroom</div>
+      <h1>Quiet Luxury,<br>Curated Footwear</h1>
+      <p>로로피아나 · 로저비비에 · 에르메스 · 더로우 — 실물 그대로 큐레이션한 여성 슈즈 셀렉션</p>
+    </section>
+
+    <div class="search-box">
+      <input type="text" id="q" placeholder="브랜드 · 상품명 · 상품번호 검색">
+      <button id="q-btn">SEARCH</button>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-title">TODAY UPDATE</span>
+      <span class="sec-sub" id="count-lbl">6 ITEMS</span>
+    </div>
+
+    <div class="brands" id="brands">
+      <button class="b-pill active" data-b="all">전체</button>
+      <button class="b-pill" data-b="LORO PIANA">LORO PIANA</button>
+      <button class="b-pill" data-b="ROGER VIVIER">ROGER VIVIER</button>
+      <button class="b-pill" data-b="MIU MIU">MIU MIU</button>
+      <button class="b-pill" data-b="THE ROW">THE ROW</button>
+      <button class="b-pill" data-b="HERMES">HERMES</button>
+      <button class="b-pill" data-b="PRADA">PRADA</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="c-brand" id="m-brand"></span>
+        <button id="m-close" style="background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;font-size:12px;cursor:pointer;">닫기</button>
+      </div>
+      <img class="modal-pic" id="m-img" src="" alt="">
+      <h2 style="margin:0 0 6px;font-size:18px;" id="m-title"></h2>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);" id="m-desc"></p>
+      <div style="font-size:11.5px;color:var(--muted);">EU 사이즈 선택</div>
+      <div class="sizes" id="m-sizes"></div>
+      <a class="cta" href="prompt:LOLO & COCO 슈즈 쇼룸에서 고른 상품 문의할게요.">선택한 슈즈 문의하기</a>
+    </div>
+  </div>
+
+<script>
+const ITEMS = [
+  { id: 'LC-01', cat: 'loafers', brand: 'LORO PIANA', name: '서머 워크 카프 스웨이드 로퍼', meta: '에스프레소 · EU 35-40', img: 'img/loafer1.png', desc: '부드러운 이탈리아 언라인드 스웨이드와 화이트 러버 솔로 착화감이 뛰어난 시그니처 로퍼입니다.' },
+  { id: 'LC-02', cat: 'pumps', brand: 'ROGER VIVIER', name: '벨 비비에 크리스탈 버클 펌프스', meta: '블랙 페이턴트 · 4.5cm', img: 'img/pumps1.png', desc: '안정적인 스퀘어 블록 힐과 시그니처 버클 디테일이 어우러진 포멀·데일리 펌프스입니다.' },
+  { id: 'LC-03', cat: 'pumps', brand: 'MIU MIU', name: '새틴 더블 스트랩 메리제인', meta: '아이보리 새틴 · 3.5cm', img: 'img/maryjane1.png', desc: '은은한 광택의 실크 새틴과 더블 스트랩이 발등을 우아하게 감싸주는 메리제인 슈즈입니다.' },
+  { id: 'LC-04', cat: 'boots', brand: 'THE ROW', name: '지퍼 프론트 카프스킨 앵클 부츠', meta: '블랙 카프스킨 · 4cm', img: 'img/boots1.png', desc: '미니멀한 라스트와 견고한 러버 솔이 돋보이는 타임리스 앵클 부츠입니다.' },
+  { id: 'LC-05', cat: 'loafers', brand: 'HERMES', name: '켈리 버클 복스 카프 로퍼', meta: '코냑 탄 · 팔라듐 하드웨어', img: 'img/loafer2.png', desc: '클래식한 켈리 락 장식과 매끄러운 복스 카프 가죽 결이 살아 있는 하이엔드 로퍼입니다.' },
+  { id: 'LC-06', cat: 'boots', brand: 'PRADA', name: '브러시드 레더 첼시 부츠', meta: '폴리시드 블랙 · 5cm', img: 'img/boots2.png', desc: '선명한 광택과 슬림한 발목 라인으로 코트·슬랙스에 자연스럽게 매치됩니다.' }
+];
+
+let cat = 'all', brand = 'all', query = '', curItem = null;
+let curSize = localStorage.getItem('lc_size') || '37';
+function getFavs() { try { return JSON.parse(localStorage.getItem('lc_favs') || '[]'); } catch { return []; } }
+
+function render() {
+  const favs = getFavs();
+  const list = ITEMS.filter(i => {
+    if (cat !== 'all' && i.cat !== cat) return false;
+    if (brand !== 'all' && i.brand !== brand) return false;
+    if (query) {
+      const s = (i.id + ' ' + i.brand + ' ' + i.name + ' ' + i.meta).toLowerCase();
+      if (!s.includes(query)) return false;
+    }
+    return true;
+  });
+  document.getElementById('count-lbl').textContent = `${list.length} ITEMS`;
+  const grid = document.getElementById('grid');
+  grid.innerHTML = list.map(i => `
+    <article class="card" data-id="${i.id}">
+      <div class="pic-wrap">
+        <img src="${i.img}" alt="${i.name}">
+        <span class="badge-new">NEW</span>
+        <button class="heart-btn ${favs.includes(i.id) ? 'on' : ''}" data-fav="${i.id}">${favs.includes(i.id) ? '♥' : '♡'}</button>
+      </div>
+      <div class="card-info">
+        <div class="c-brand">${i.brand}</div>
+        <div class="c-name">${i.name}</div>
+        <div class="c-meta">${i.meta}</div>
+      </div>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll('.heart-btn').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const next = getFavs();
+    const idx = next.indexOf(b.dataset.fav);
+    if (idx >= 0) next.splice(idx, 1); else next.push(b.dataset.fav);
+    localStorage.setItem('lc_favs', JSON.stringify(next));
+    render();
+  }));
+  grid.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.id)));
+}
+
+function openModal(id) {
+  curItem = ITEMS.find(i => i.id === id);
+  if (!curItem) return;
+  document.getElementById('m-brand').textContent = `${curItem.brand} · ${curItem.id}`;
+  document.getElementById('m-img').src = curItem.img;
+  document.getElementById('m-title').textContent = curItem.name;
+  document.getElementById('m-desc').textContent = curItem.desc;
+  renderSizes();
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function renderSizes() {
+  const box = document.getElementById('m-sizes');
+  box.innerHTML = ['35','36','36.5','37','37.5','38','39','40'].map(s => `<button class="s-btn ${s===curSize?'sel':''}" data-s="${s}">EU ${s}</button>`).join('');
+  box.querySelectorAll('.s-btn').forEach(b => b.addEventListener('click', () => {
+    curSize = b.dataset.s;
+    localStorage.setItem('lc_size', curSize);
+    localStorage.setItem('lc_selected', JSON.stringify({ id: curItem.id, name: curItem.name, size: curSize }));
+    renderSizes();
+  }));
+  localStorage.setItem('lc_selected', JSON.stringify({ id: curItem.id, name: curItem.name, size: curSize }));
+}
+
+document.getElementById('m-close').onclick = () => document.getElementById('modal-bg').classList.remove('open');
+document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') document.getElementById('modal-bg').classList.remove('open'); };
+document.getElementById('catmenu').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cat = b.dataset.cat;
+  document.querySelectorAll('#catmenu button').forEach(x => x.classList.toggle('active', x === b));
+  render();
+};
+document.getElementById('brands').onclick = e => {
+  const b = e.target.closest('.b-pill'); if (!b) return;
+  brand = b.dataset.b;
+  document.querySelectorAll('.b-pill').forEach(x => x.classList.toggle('active', x === b));
+  render();
+};
+document.getElementById('q').oninput = e => { query = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById('q-btn').onclick = () => { query = document.getElementById('q').value.trim().toLowerCase(); render(); };
+
+render();
+</script>
+</body>
+</html>
