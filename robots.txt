@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jelove0914-dotcom.github.io/lolo-coco/sitemap.xml
